@@ -1,0 +1,13 @@
+{
+  "name": "auth-app-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end tests for auth-app, driving real browser + real backend + real frontend",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.47.0",
+    "serve": "^14.2.3"
+  }
+}

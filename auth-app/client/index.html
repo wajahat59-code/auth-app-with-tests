@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Auth &mdash; WZ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <a href="#/login" class="brand">
+      <span class="brand-mark">S</span>
+      WZ
+    </a>
+    <div class="topbar-actions" id="topbarActions"></div>
+  </header>
+
+  <main class="view-stage" id="viewStage">
+
+    <!-- ============================= LOGIN ============================= -->
+    <section class="view" data-view="login">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <div class="ring-wrap">
+            <span class="ring-pulse"></span>
+            <span class="ring-pulse delay"></span>
+            <span class="ring-core">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 10V8a6 6 0 1112 0v2M5 10h14a1 1 0 011 1v9a1 1 0 01-1 1H5a1 1 0 01-1-1v-9a1 1 0 011-1z" stroke="#05060c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <h1>Welcome back</h1>
+          <p class="subtitle">Log in to reach your dashboard.</p>
+        </div>
+
+        <div class="form-banner" id="loginBanner"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" name="email" placeholder="you@example.com" autocomplete="email" />
+            <div class="field-error" id="loginEmailError"></div>
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" name="password" placeholder="••••••••" autocomplete="current-password" />
+            <div class="field-error" id="loginPasswordError"></div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="loginSubmit">Log in</button>
+        </form>
+
+        <p class="auth-switch">Don't have an account? <a data-nav="#/signup">Create one</a></p>
+      </div>
+    </section>
+
+    <!-- ============================= SIGNUP ============================= -->
+    <section class="view" data-view="signup">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <div class="ring-wrap">
+            <span class="ring-pulse"></span>
+            <span class="ring-pulse delay"></span>
+            <span class="ring-core">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM19 8v6M22 11h-6" stroke="#05060c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <h1>Create your account</h1>
+          <p class="subtitle">Takes less than a minute.</p>
+        </div>
+
+        <div class="form-banner" id="signupBanner"></div>
+
+        <form id="signupForm" novalidate>
+          <div class="field">
+            <label for="signupName">Full name</label>
+            <input type="text" id="signupName" name="name" placeholder="Enter your name" autocomplete="name" />
+            <div class="field-error" id="signupNameError"></div>
+          </div>
+          <div class="field">
+            <label for="signupEmail">Email</label>
+            <input type="email" id="signupEmail" name="email" placeholder="you@example.com" autocomplete="email" />
+            <div class="field-error" id="signupEmailError"></div>
+          </div>
+          <div class="field">
+            <label for="signupPassword">Password</label>
+            <input type="password" id="signupPassword" name="password" placeholder="••••••••" autocomplete="new-password" />
+            <div class="pw-meter" id="pwMeter"><i></i><i></i><i></i><i></i></div>
+            <ul class="pw-rules" id="pwRules">
+              <li data-rule="len">8+ characters</li>
+              <li data-rule="upper">Uppercase letter</li>
+              <li data-rule="lower">Lowercase letter</li>
+              <li data-rule="num">Number</li>
+              <li data-rule="special">Special character</li>
+            </ul>
+            <div class="field-error" id="signupPasswordError"></div>
+          </div>
+          <div class="field">
+            <label for="signupConfirm">Confirm password</label>
+            <input type="password" id="signupConfirm" name="confirm" placeholder="••••••••" autocomplete="new-password" />
+            <div class="field-error" id="signupConfirmError"></div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="signupSubmit">Create account</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a data-nav="#/login">Log in</a></p>
+      </div>
+    </section>
+
+    <!-- ============================= DASHBOARD (protected) ============================= -->
+    <section class="view" data-view="dashboard">
+      <div class="dashboard">
+        <div class="dash-hero">
+          <span class="eyebrow">Authenticated session</span>
+          <h1 id="dashGreeting">Welcome back</h1>
+          <p>This page is protected — it only rendered because your session cookie checked out.</p>
+        </div>
+        <div class="dash-grid">
+          <div class="dash-card">
+            <div class="label">Signed in as</div>
+            <div class="value" id="dashEmail">—</div>
+          </div>
+          <div class="dash-card">
+            <div class="label">Session issued</div>
+            <div class="value" id="dashIssued">—</div>
+          </div>
+          <div class="dash-card">
+            <div class="label">Token storage</div>
+            <div class="value">httpOnly cookie (not readable by JS)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= CHECKING SESSION ============================= -->
+    <section class="view" data-view="checking">
+      <div class="loading-line">verifying session…</div>
+    </section>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
